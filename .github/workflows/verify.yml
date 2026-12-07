@@ -1,0 +1,21 @@
+name: Verify CordSharp
+on: [push, pull_request]
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: |
+            8.0.x
+            9.0.x
+            10.0.x
+      - run: dotnet build CordSharp.Core.slnx -c Release --warnaserror
+      - run: dotnet tests/OfflineChecks/bin/Release/net8.0/OfflineChecks.dll
+      - run: dotnet tests/OfflineChecks/bin/Release/net9.0/OfflineChecks.dll
+      - run: dotnet run --project tests/HttpChecks -c Release
+      - run: dotnet pack CordSharp/CordSharp.Core.csproj -c Release --no-build
+      - run: dotnet pack CordSharp.Http/CordSharp.Http.csproj -c Release --no-build

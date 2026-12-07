@@ -1,0 +1,14 @@
+- name: Giriş
+  href: intro.md
+- name: Başlangıç (İlk Botunuzu Yazın)
+  href: getting-started.md
+- name: Gelişmiş Ölçeklendirme (Sharding)
+  href: advanced-sharding.md
+- name: Akıcı Sözdizimi (Fluent API)
+  href: fluent-api.md
+- name: Slash Komutlar ve Etkileşimler
+  href: slash-commands.md
+- name: Para Kazanma ve Auto-Mod
+  href: monetization-automod.md
+- name: Bellek ve Önbellek Yönetimi Rehberi
+  href: memory-caching.md

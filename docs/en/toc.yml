@@ -1,0 +1,9 @@
+- name: English
+  href: index.md
+- name: Türkçe
+  href: ../tr/index.md
+- name: Articles
+  href: articles/
+- name: API Reference
+  href: ../api/
+  topicHref: ../api/CordSharp.Core.CordSharpClient.yml

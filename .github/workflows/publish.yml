@@ -1,0 +1,56 @@
+name: Publish to NuGet
+
+on:
+  push:
+    tags:
+      - 'v*'
+
+jobs:
+  build-and-publish:
+    runs-on: ubuntu-latest
+    permissions:
+      id-token: write
+      contents: read
+    steps:
+    - name: Checkout Source Code
+      uses: actions/checkout@v4
+
+    - name: Setup .NET SDK
+      uses: actions/setup-dotnet@v4
+      with:
+        dotnet-version: |
+          8.x
+          9.x
+          10.x
+
+    - name: Restore Dependencies
+      run: dotnet restore
+
+    - name: Build Project (Release)
+      run: dotnet build -c Release --no-restore --warnaserror
+
+    - name: Run offline and HTTP checks
+      run: |
+        dotnet tests/OfflineChecks/bin/Release/net8.0/OfflineChecks.dll
+        dotnet tests/OfflineChecks/bin/Release/net9.0/OfflineChecks.dll
+        dotnet run --project tests/HttpChecks -c Release
+
+    - name: Pack NuGet Package
+      run: |
+        dotnet pack CordSharp/CordSharp.Core.csproj -c Release -p:Version="${GITHUB_REF_NAME#v}" -o ./artifacts
+        dotnet pack CordSharp.Http/CordSharp.Http.csproj -c Release -p:Version="${GITHUB_REF_NAME#v}" -o ./artifacts
+
+    # Exchange OIDC token for a temporary NuGet API key
+    - name: NuGet login
+      uses: NuGet/login@v1
+      id: login
+      with:
+        user: FragileFiniteQuin
+
+    - name: Push to NuGet.org
+      run: |
+        for package in ./artifacts/*.nupkg; do
+          dotnet nuget push "$package" \
+            --api-key "${{ steps.login.outputs.NUGET_API_KEY }}" \
+            --source https://api.nuget.org/v3/index.json --skip-duplicate
+        done

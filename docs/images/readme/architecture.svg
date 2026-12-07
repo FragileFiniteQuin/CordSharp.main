@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="360" viewBox="0 0 960 360" role="img" aria-labelledby="title desc">
+<title id="title">CordSharp interaction paths</title>
+<desc id="desc">Discord events arrive through the Gateway or a signed ASP.NET endpoint. Bot code uses the REST client to call Discord APIs.</desc>
+<defs><marker id="arrow" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path d="M0 0L8 4L0 8Z" fill="#9eaef9"/></marker></defs>
+<rect width="960" height="360" rx="20" fill="#141c34"/>
+<g font-family="Segoe UI, sans-serif" fill="#edf2ff"><text x="36" y="44" font-size="25" font-weight="700">How a Discord interaction reaches your bot</text></g>
+<g fill="#26365e" stroke="#566ba7" stroke-width="1"><rect x="36" y="100" width="165" height="150" rx="14"/><rect x="289" y="91" width="244" height="62" rx="12"/><rect x="289" y="198" width="244" height="62" rx="12"/><rect x="622" y="100" width="298" height="150" rx="14"/><rect x="329" y="284" width="163" height="44" rx="10"/></g>
+<g fill="none" stroke="#9eaef9" stroke-width="2.5" marker-end="url(#arrow)"><path d="M201 122H280"/><path d="M201 229H280"/><path d="M533 122H614"/><path d="M533 229H614"/><path d="M771 250V305H503"/><path d="M329 305H116V257"/></g>
+<g font-family="Segoe UI, sans-serif" fill="#edf2ff" font-size="20" text-anchor="middle"><text x="119" y="180" font-weight="700">Discord</text><text x="411" y="117">Gateway</text><text x="411" y="139" font-size="14" fill="#becdee">WebSocket events</text><text x="411" y="224">CordSharp.Http</text><text x="411" y="246" font-size="14" fill="#becdee">Signed HTTP requests</text><text x="771" y="171" font-weight="700">Your bot code</text><text x="771" y="196" font-size="15" fill="#becdee">Commands, buttons and modals</text><text x="411" y="312" font-size="17">REST client</text></g>
+</svg>

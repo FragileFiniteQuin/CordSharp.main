@@ -1,0 +1,5 @@
+<Solution>
+  <Project Path="CordSharp/CordSharp.Core.csproj" />
+  <Project Path="tests/OfflineChecks/OfflineChecks.csproj" />
+  <Project Path="CordSharp.Http/CordSharp.Http.csproj" />
+</Solution>

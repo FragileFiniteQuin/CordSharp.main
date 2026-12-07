@@ -1,0 +1,30 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <TargetFrameworks>net8.0;net9.0</TargetFrameworks>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <Nullable>enable</Nullable>
+    <GenerateDocumentationFile>true</GenerateDocumentationFile>
+    <NoWarn>1591</NoWarn>
+    
+    <!-- NuGet Metadata -->
+    <PackageId>CordSharp</PackageId>
+    <Version>1.0.0</Version>
+    <Authors>quincsh;CordSharp Team</Authors>
+    <Company>CordSharp</Company>
+    <Description>Discord API v10 client and bot framework for .NET 8 &amp; 9</Description>
+    <PackageTags>discord;api;wrapper;bot;dotnet;csharp;sharding;fluent-api</PackageTags>
+    <PackageLicenseExpression>MIT</PackageLicenseExpression>
+    
+    <!-- Project URLs -->
+    <RepositoryUrl>https://github.com/FragileFiniteQuin/CordSharp.main</RepositoryUrl>
+    <RepositoryType>git</RepositoryType>
+    <PackageProjectUrl>https://github.com/FragileFiniteQuin/CordSharp.main</PackageProjectUrl>
+    <PackageReadmeFile>README.md</PackageReadmeFile>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <None Include="..\README.md" Pack="true" PackagePath="\"/>
+  </ItemGroup>
+
+</Project>
